@@ -7,8 +7,8 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import java.io.IOException;
 
-@Component
-@Order(1)
+//@Component
+//@Order(1)
 public class AuthenticationFilter implements Filter {
 
     @Override
@@ -20,14 +20,14 @@ public class AuthenticationFilter implements Filter {
         HttpServletRequest request = (HttpServletRequest) servletRequest ;
         HttpServletResponse response = (HttpServletResponse) servletResponse ;
 
-        String token = request.getHeader("token") ;
+        String token = request.getHeader("token") ;  // header
         String apiKey = request.getHeader("x-api-key") ;
 
         System.out.println("Inside AuthenticationFilter !!!");
 
         if (token == null || !token.equals("12345")){
 
-            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);  // status code - 401
             return ;
         }
         if(apiKey == null || !apiKey.equals("secret123")) {
@@ -40,7 +40,7 @@ public class AuthenticationFilter implements Filter {
                     "{\n" +
                             "    \"message\" : \"Invalid API\"\n" +
                             "}"
-            );
+            );                        // body
             return ;
         }
 

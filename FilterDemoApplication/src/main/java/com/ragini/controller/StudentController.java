@@ -1,6 +1,7 @@
 package com.ragini.controller;
 
 import com.ragini.dto.Student;
+import com.ragini.dto.StudentResponseDto;
 import com.ragini.service.StudentService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -20,10 +21,10 @@ public class StudentController {
     }
 
     @PostMapping
-    public ResponseEntity<String> createStudent(@RequestBody Student student){
+    public ResponseEntity<StudentResponseDto> createStudent(@RequestBody Student student){
 
-        studentService.createStudent(student);
-        return ResponseEntity.ok("DONE");
+       StudentResponseDto studentResponseDto = studentService.createStudent(student);
+        return ResponseEntity.ok(studentResponseDto);
 
     }
 
