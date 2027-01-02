@@ -22,7 +22,7 @@ public class UserController {
 
     private PasswordEncoder passwordEncoder = new BCryptPasswordEncoder() ;
 
-    @GetMapping
+    @GetMapping("/hello")
     public String helloUser(){
 
         System.out.println(passwordEncoder.encode("secret@123"));

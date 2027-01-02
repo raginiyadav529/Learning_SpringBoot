@@ -15,13 +15,14 @@ import java.util.Optional;
 public class AuthService {
 
     private UserRepository userRepository ;
-    private PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    private PasswordEncoder passwordEncoder ;
     private RoleRepository roleRepository ;
 
-    public AuthService(UserRepository userRepository , RoleRepository roleRepository){
+    public AuthService(UserRepository userRepository ,
+                       RoleRepository roleRepository, PasswordEncoder passwordEncoder){
 
         this.userRepository = userRepository ;
-//        this.passwordEncoder = passwordEncoder ;
+        this.passwordEncoder = passwordEncoder ;
         this.roleRepository = roleRepository ;
     }
 
