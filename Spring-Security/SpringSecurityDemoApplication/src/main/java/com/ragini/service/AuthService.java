@@ -2,12 +2,13 @@ package com.ragini.service;
 
 import com.ragini.dto.UserRegisterRequestDto;
 import com.ragini.dto.UserRegisterResponseDto;
+import com.ragini.entity.Role;
 import com.ragini.entity.UserEntity;
+import com.ragini.repository.RoleRepository;
 import com.ragini.repository.UserRepository;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
 import java.util.Optional;
 
 @Service
@@ -15,11 +16,13 @@ public class AuthService {
 
     private UserRepository userRepository ;
     private PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    private RoleRepository roleRepository ;
 
-    public AuthService(UserRepository userRepository){
+    public AuthService(UserRepository userRepository , RoleRepository roleRepository){
 
         this.userRepository = userRepository ;
 //        this.passwordEncoder = passwordEncoder ;
+        this.roleRepository = roleRepository ;
     }
 
     public UserRegisterResponseDto register(UserRegisterRequestDto userRegisterRequestDto) {
@@ -32,6 +35,9 @@ public class AuthService {
         user.setUsername(userRegisterRequestDto.getUsername());
         user.setPassword(encodedPassword);
         user.setEnabled(true);
+
+        Role role = roleRepository.findByName("ROLE_USER").get() ;
+        user.getRoles().add(role) ;
 
         userRepository.save(user);
 
